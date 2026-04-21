@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-brand-nude: #f5f5dc;
+  --color-brand-pink: #f8e8ee;
+  --color-brand-rose: #eec1cd;
+  --color-brand-gold: #d4af37;
+  --color-brand-dark: #2a2626;
+  --color-brand-light: #fefcfb;
+  --color-brand-text: #2a2626;
+  --color-brand-muted: #8e8a88;
+  
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #fefcfb;
+    --foreground: #2a2626;
+    --card: #ffffff;
+    --card-foreground: #2a2626;
+    --border: #f0e6ea;
+    
+    --primary: #2a2626;
+    --primary-foreground: #ffffff;
+    
+    --secondary: #f8e8ee;
+    --secondary-foreground: #2a2626;
+    
+    --accent: #d4af37;
+    --accent-foreground: #ffffff;
+    
+    --muted: #fefcfb;
+    --muted-foreground: #8e8a88;
   }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-rose);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-gold);
+}
+
+/* Hide scrollbar for cleanly swipeable sections on mobile */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Mask Edges for Horizontal Scrolling */
+.mask-edges {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
